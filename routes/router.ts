@@ -1,40 +1,67 @@
-
 import { Router, Request, Response } from 'express';
 import Server from '../classes/server';
 
 const router = Router();
 
-
+// Ruta para notificar nueva comanda/orden
 router.post('/comandas', (req: Request, res: Response) => {
-
     const data = req.body;
     const server = Server.instance;
-
-    server.io.emit('comanda',data);
-
-    res.json(true);
-
+    
+    console.log('Nueva comanda recibida:', data);
+    
+    // Emitir a todos los clientes conectados
+    server.io.emit('comanda', data);
+    
+    res.json({ 
+        success: true, 
+        message: 'Comanda emitida correctamente' 
+    });
 });
-router.post('/graficas', (req: Request, res: Response) =>{
+
+// Ruta para actualizar gráficas en tiempo real
+router.post('/graficas', (req: Request, res: Response) => {
     const data = req.body;
     const server = Server.instance;
-
-    server.io.emit('grafica',data);
-
-    res.json(true);
+    
+    console.log('Actualización de gráficas:', data);
+    
+    server.io.emit('grafica', data);
+    
+    res.json({ 
+        success: true, 
+        message: 'Gráfica actualizada' 
+    });
 });
-// Ruta POST para manejar las solicitudes en la ruta '/usuarios'
+
+// Ruta para notificaciones de usuarios
 router.post('/usuarios', (req: Request, res: Response) => {
-    // Obtiene los datos del cuerpo de la solicitud
     const data = req.body;
-    // Obtiene la instancia del servidor
     const server = Server.instance;
-    // Emite los datos a todos los clientes conectados en el canal 'usuario'
+    
+    console.log('Actualización de usuario:', data);
+    
     server.io.emit('usuario', data);
-    // Responde con un JSON que indica éxito
-    res.json(true);
+    
+    res.json({ 
+        success: true, 
+        message: 'Usuario actualizado' 
+    });
+});
+
+// Ruta para actualización de status de orden
+router.post('/status-orden', (req: Request, res: Response) => {
+    const data = req.body;
+    const server = Server.instance;
+    
+    console.log('Cambio de status:', data);
+    
+    server.io.emit('status-orden', data);
+    
+    res.json({ 
+        success: true, 
+        message: 'Status actualizado' 
+    });
 });
 
 export default router;
-
-
